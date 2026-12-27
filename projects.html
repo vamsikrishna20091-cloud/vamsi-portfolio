@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="Vamsi Krishna, Python Developer in Bengaluru. Projects information.">
+  <title>Projects | Vamsi Krishna | Python Developer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="projects">
+<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html#home" aria-label="Vamsi Krishna, home">VAMSI <span>KRISHNA</span></a>
+      <div class="nav-side">
+        <nav aria-label="Main navigation"><a href="index.html#home">Home</a>
+          <a href="about.html#about">About</a>
+          <a href="projects.html#projects" aria-current="page">Projects</a>
+          <a href="experience.html#experience">Experience</a>
+          <a href="skills.html#skills">Skills</a>
+          <a href="education.html#education">Education</a>
+          <a href="photos.html#photos">Photos</a>
+          <a href="contact.html#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="shell">
+<p class="back-home-row"><a class="button" href="index.html#home"><span aria-hidden="true">←</span> Back to Home</a></p>
+<section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Featured projects</h2>
+          <p>Problems, implementation, and reported results from my resume. Links go to my GitHub profile; project-specific repository URLs were not listed.</p>
+        </div>
+        <div class="grid">
+          <article class="card project-card">
+            <span class="project-kind">Cloud · video</span>
+            <h3>Cloud Video Streaming Platform</h3>
+            <p><strong>Problem:</strong> Serve video content and user requests at scale with secure access and reliable playback.</p>
+            <p><strong>Solution:</strong> Built a React front end with Python/Node.js services and Django/Flask REST APIs; added JWT and role-based authorization, AWS S3 storage, CloudFront delivery, and EC2 auto-scaling.</p>
+            <ul>
+              <li>1,000+ concurrent users and 10,000+ daily API requests.</li>
+              <li>500+ videos stored in S3; 99.9% availability.</li>
+              <li>45% lower buffering latency with CloudFront; 99.9% uptime and traffic spikes up to 3× baseline.</li>
+            </ul>
+            <div class="stack"><strong>Tech stack</strong><div class="tags"><span>Python</span><span>Django</span><span>Flask</span><span>Node.js</span><span>React.js</span><span>MySQL</span><span>AWS</span><span>JWT</span></div></div>
+            <a class="project-link" href="https://github.com/vamsikrishna20091-cloud" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="card project-card">
+            <span class="project-kind">AI · dialogue</span>
+            <h3>ConvoMind AI Dialogue Engine</h3>
+            <p><strong>Problem:</strong> Handle multi-turn conversations with responsive answers and relevant intent understanding.</p>
+            <p><strong>Solution:</strong> Built a Flask REST API using BERT and GPT-2 from Hugging Face, with tokenization, intent classification, entity recognition, and a responsive web interface.</p>
+            <ul>
+              <li>500+ concurrent user sessions; average API latency under 200 ms.</li>
+              <li>NLP preprocessing improved accuracy 35% over baseline.</li>
+              <li>95%+ uptime for the multi-turn chat experience.</li>
+            </ul>
+            <div class="stack"><strong>Tech stack</strong><div class="tags"><span>Python</span><span>Flask</span><span>REST API</span><span>NLP</span><span>BERT</span><span>GPT-2</span><span>Hugging Face</span><span>JavaScript</span></div></div>
+            <a class="project-link" href="https://github.com/vamsikrishna20091-cloud" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="card project-card">
+            <span class="project-kind">Computer vision · IoT</span>
+            <h3>Helmet Detection and Fine Issuance</h3>
+            <p><strong>Problem:</strong> Detect helmet violations in live traffic and reduce manual review and enforcement work.</p>
+            <p><strong>Solution:</strong> Used YOLOv8 and OpenCV for real-time detection, added ML-based license plate recognition, and integrated Arduino and Bluetooth for fine issuance.</p>
+            <ul>
+              <li>94%+ detection accuracy at 30+ FPS on live traffic video.</li>
+              <li>70% less manual review with license plate recognition.</li>
+              <li>60% less manual enforcement effort with Arduino fine issuance.</li>
+            </ul>
+            <div class="stack"><strong>Tech stack</strong><div class="tags"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Deep learning</span><span>Computer vision</span><span>Arduino</span><span>Bluetooth</span></div></div>
+            <a class="project-link" href="https://github.com/vamsikrishna20091-cloud" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+<footer>
+    <div class="shell"><p>© <span id="year"></span> Vamsi Krishna · Portfolio site</p></div>
+  </footer>
+  <script src="portfolio.js" defer></script>
+</body>
+</html>

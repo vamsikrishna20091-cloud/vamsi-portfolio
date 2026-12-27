@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Vamsi Krishna, Python Developer in Bengaluru. Photos information.">
+  <title>Photos | Vamsi Krishna | Python Developer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="photos">
+<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html#home" aria-label="Vamsi Krishna, home">VAMSI <span>KRISHNA</span></a>
+      <div class="nav-side">
+        <nav aria-label="Main navigation"><a href="index.html#home">Home</a>
+          <a href="about.html#about">About</a>
+          <a href="projects.html#projects">Projects</a>
+          <a href="experience.html#experience">Experience</a>
+          <a href="skills.html#skills">Skills</a>
+          <a href="education.html#education">Education</a>
+          <a href="photos.html#photos" aria-current="page">Photos</a>
+          <a href="contact.html#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="shell">
+<p class="back-home-row"><a class="button" href="index.html#home"><span aria-hidden="true">←</span> Back to Home</a></p>
+<section class="section" id="photos" aria-labelledby="photos-title">
+        <div class="section-heading">
+          <h2 id="photos-title">A little beyond code</h2>
+          <p>Some recent moments away from the screen.</p>
+        </div>
+        <div class="photo-manage-toolbar">
+          <button class="button button-primary" id="photo-manage-toggle" type="button" aria-pressed="false">Manage photos</button>
+          <button class="button" id="photo-reset-changes" type="button" hidden>Reset changes</button>
+          <p id="photo-manage-status" aria-live="polite">Photo edits are saved only in this browser.</p>
+        </div>
+        <div class="photo-grid">
+          <figure class="photo-card photo-portrait" data-photo-id="hilltop">
+            <button class="photo-open" type="button"><img src="assets/hilltop.jpg" loading="lazy" decoding="async" alt="Vamsi overlooking green hills from a rocky lookout."></button>
+            <figcaption class="photo-caption"><strong>Skills</strong><span>Python | Data Analytics | Machine Learning</span></figcaption>
+          </figure>
+          <figure class="photo-card photo-landscape" data-photo-id="mountain-lookout">
+            <button class="photo-open" type="button"><img src="assets/mountain-lookout.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Vamsi at a mountain lookout with forested hills and a blue sky."></button>
+          </figure>
+          <figure class="photo-card photo-portrait" data-photo-id="modern-interior">
+            <button class="photo-open" type="button"><img src="assets/modern-interior.jpg" width="768" height="960" loading="lazy" decoding="async" alt="Vamsi standing in a warmly lit modern interior."></button>
+          </figure>
+          <figure class="photo-card photo-portrait" data-photo-id="clothing-store">
+            <button class="photo-open" type="button"><img src="assets/clothing-store.jpg" width="724" height="960" loading="lazy" decoding="async" alt="Vamsi in a jacket inside a clothing store."></button>
+          </figure>
+          <figure class="photo-card photo-portrait" data-photo-id="circular-entrance">
+            <button class="photo-open" type="button"><img src="assets/circular-entrance.jpg" width="755" height="960" loading="lazy" decoding="async" alt="Vamsi standing inside a circularly lit entrance."></button>
+          </figure>
+        </div>
+        <dialog class="photo-edit-dialog" id="photo-edit-dialog" aria-labelledby="photo-edit-title">
+          <form id="photo-edit-form">
+            <h3 id="photo-edit-title">Edit photo details</h3>
+            <label for="photo-edit-name">Title</label>
+            <input id="photo-edit-name" name="title" type="text" maxlength="80">
+            <label for="photo-edit-caption">Caption or location</label>
+            <textarea id="photo-edit-caption" name="caption" rows="3" maxlength="180"></textarea>
+            <div class="photo-edit-actions">
+              <button class="button button-primary" type="submit">Save changes</button>
+              <button class="button" id="photo-edit-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Photo viewer">
+          <div class="photo-lightbox-toolbar">
+            <button class="photo-lightbox-close" id="photo-lightbox-close" type="button">Close <span aria-hidden="true">×</span></button>
+          </div>
+          <img id="photo-lightbox-image" alt="">
+          <p class="photo-lightbox-caption" id="photo-lightbox-caption"></p>
+        </dialog>
+      </section>
+    </div>
+  </main>
+<footer>
+    <div class="shell"><p>© <span id="year"></span> Vamsi Krishna · Portfolio site</p></div>
+  </footer>
+  <script src="portfolio.js" defer></script>
+</body>
+</html>
