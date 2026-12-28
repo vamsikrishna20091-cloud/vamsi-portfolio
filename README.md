@@ -10,6 +10,7 @@ A responsive, multi-page portfolio for Vamsi Krishna, Python Developer in Bengal
 - Responsive layouts and reduced-motion support
 - Previous and Next buttons for moving between portfolio pages
 - Equal-sized photo gallery thumbnails
+- Drag-and-drop photo gallery reordering with smooth 3D slides, large firework bursts, and flying dragon animations, saved in the current browser
 - Photo viewer with browser-only photo uploads, editing, and delete controls
 - Projects page with a `+` option to add browser-only project cards
 - Experience page with a `+` option to add browser-only internship entries
@@ -43,7 +44,7 @@ The root `render.yaml` configures this repository as a Render Web Service. In Re
 
 ## Photo management note
 
-Photo uploads are stored in the current browser's IndexedDB; edits and hidden-photo choices are stored in local storage. They are not uploaded to the server or shared with other visitors. Use **Reset changes** on the Photos page to restore photo edits and hidden photos.
+Photo uploads are stored in the current browser's IndexedDB; edits, hidden-photo choices, and gallery order are stored in local storage. They are not uploaded to the server or shared with other visitors. Use **Reset changes** on the Photos page to restore photo edits, hidden photos, and the original gallery order.
 
 Custom contact cards are stored in local storage in the current browser only. They accept website URLs and email addresses and are not published to other visitors. Saving a card plays a rainbow celebration, unless reduced motion is enabled.
 

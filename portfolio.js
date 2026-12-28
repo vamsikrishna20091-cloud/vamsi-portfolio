@@ -289,6 +289,8 @@ const flower = document.querySelector("#flower");
       const photoResetChanges = document.querySelector("#photo-reset-changes");
       const photoManageStatus = document.querySelector("#photo-manage-status");
       const photoGrid = document.querySelector(".photo-grid");
+      let recentlyDraggedPhotoId = null;
+      let lastPhotoDragAt = 0;
       const photoEditDialog = document.querySelector("#photo-edit-dialog");
       const photoEditForm = document.querySelector("#photo-edit-form");
       const photoEditName = document.querySelector("#photo-edit-name");
@@ -298,13 +300,18 @@ const flower = document.querySelector("#flower");
       if (photoManageToggle && photoAddButton && photoAddInput && photoResetChanges && photoManageStatus && photoGrid && photoEditDialog && photoEditForm && photoEditName && photoEditCaption && photoEditCancel) {
         const photoCards = [...photoGrid.querySelectorAll(".photo-card")];
         const photoStorageKey = "vamsi-portfolio-photo-edits-v1";
+        const photoOrderStorageKey = "vamsi-portfolio-photo-order-v1";
         const uploadedPhotosDatabaseName = "vamsi-portfolio-uploaded-photos-v1";
         const uploadedPhotosStoreName = "photos";
         const supportedPhotoTypes = new Set(["image/jpeg", "image/png", "image/gif", "image/webp", "image/avif"]);
         const initialPhotoDetails = new Map();
         const uploadedPhotoObjectUrls = new Set();
         let photoChanges = new Map();
+        let defaultPhotoOrder = photoCards.map((card) => card.dataset.photoId);
         let editingCard = null;
+        let draggedPhotoCard = null;
+        let photoOrderBeforeDrag = null;
+        let lastPhotoSparkAt = 0;
         let uploadedPhotosDatabasePromise;
 
         photoCards.forEach((card) => {
@@ -386,17 +393,20 @@ const flower = document.querySelector("#flower");
           const card = document.createElement("figure");
           card.className = "photo-card";
           card.dataset.photoId = photo.id;
+          card.draggable = true;
 
           const openButton = document.createElement("button");
           openButton.className = "photo-open";
           openButton.type = "button";
 
           const image = document.createElement("img");
-          image.src = URL.createObjectURL(photo.blob);
+          image.src = photo.url || URL.createObjectURL(photo.blob);
           image.alt = photo.title || "Photo added in this browser";
           image.loading = "lazy";
           image.decoding = "async";
-          uploadedPhotoObjectUrls.add(image.src);
+          if (!photo.url) {
+            uploadedPhotoObjectUrls.add(image.src);
+          }
           openButton.append(image);
 
           const caption = document.createElement("figcaption");
@@ -409,6 +419,20 @@ const flower = document.querySelector("#flower");
           const controls = document.createElement("div");
           controls.className = "photo-manage-controls";
           controls.hidden = photoManageToggle.getAttribute("aria-pressed") !== "true";
+
+          const moveUpButton = document.createElement("button");
+          moveUpButton.className = "button photo-order-button";
+          moveUpButton.type = "button";
+          moveUpButton.textContent = "Move up";
+          moveUpButton.setAttribute("aria-label", `Move photo up: ${card.querySelector("img").alt}`);
+          moveUpButton.addEventListener("click", () => movePhotoCard(card, -1));
+
+          const moveDownButton = document.createElement("button");
+          moveDownButton.className = "button photo-order-button";
+          moveDownButton.type = "button";
+          moveDownButton.textContent = "Move down";
+          moveDownButton.setAttribute("aria-label", `Move photo down: ${card.querySelector("img").alt}`);
+          moveDownButton.addEventListener("click", () => movePhotoCard(card, 1));
 
           const editButton = document.createElement("button");
           editButton.className = "button";
@@ -439,16 +463,261 @@ const flower = document.querySelector("#flower");
             savePhotoChanges(nextChanges, "Photo hidden in this browser. The original image file is unchanged.");
           });
 
-          controls.append(editButton, deleteButton);
+          controls.append(moveUpButton, moveDownButton, editButton, deleteButton);
           card.append(controls);
+        }
+
+        function updatePhotoOrderButtons() {
+          const visibleCards = [...photoGrid.querySelectorAll(".photo-card:not([hidden])")];
+          visibleCards.forEach((card, index) => {
+            const buttons = card.querySelectorAll(".photo-order-button");
+            buttons[0].disabled = index === 0;
+            buttons[1].disabled = index === visibleCards.length - 1;
+          });
+        }
+
+        function createPhotoSparkBurst(card) {
+          const cardBounds = card.getBoundingClientRect();
+          const centerX = Math.min(Math.max(cardBounds.left + cardBounds.width / 2, 80), window.innerWidth - 80);
+          const centerY = Math.min(Math.max(cardBounds.top + cardBounds.height / 2, 80), window.innerHeight - 80);
+          const bursts = [
+            { x: centerX, y: centerY },
+            { x: centerX - 58, y: centerY + 28 },
+            { x: centerX + 58, y: centerY + 28 }
+          ];
+          const particlesPerBurst = 24;
+          const fireworks = document.createElement("div");
+          fireworks.className = "photo-fireworks";
+          fireworks.setAttribute("aria-hidden", "true");
+
+          bursts.forEach((burst, burstIndex) => {
+            const ring = document.createElement("span");
+            ring.className = "photo-firework-ring";
+            ring.style.setProperty("--x", `${burst.x}px`);
+            ring.style.setProperty("--y", `${burst.y}px`);
+            ring.style.setProperty("--hue", `${burstIndex * 120}`);
+            ring.style.animationDelay = `${burstIndex * 130}ms`;
+            fireworks.append(ring);
+
+            for (let index = 0; index < particlesPerBurst; index += 1) {
+              const angle = (index / particlesPerBurst) * Math.PI * 2;
+              const distance = 100 + (index % 6) * 20;
+              const particle = document.createElement("span");
+              particle.className = "photo-firework-particle";
+              particle.style.setProperty("--x", `${burst.x}px`);
+              particle.style.setProperty("--y", `${burst.y}px`);
+              particle.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+              particle.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+              particle.style.setProperty("--hue", `${Math.round((index / particlesPerBurst) * 360)}`);
+              particle.style.animationDelay = `${burstIndex * 130}ms`;
+              fireworks.append(particle);
+            }
+          });
+
+          [
+            { dx: -175, dy: -145, midX: -85, midY: -82, turn: -24, hue: "0deg", delay: 0 },
+            { dx: 180, dy: -118, midX: 92, midY: -68, turn: 28, hue: "95deg", delay: 160 }
+          ].forEach((flight) => {
+            const dragon = document.createElement("span");
+            dragon.className = "photo-firework-dragon";
+            dragon.textContent = "🐉";
+            dragon.style.setProperty("--x", `${centerX}px`);
+            dragon.style.setProperty("--y", `${centerY}px`);
+            dragon.style.setProperty("--dragon-dx", `${flight.dx}px`);
+            dragon.style.setProperty("--dragon-dy", `${flight.dy}px`);
+            dragon.style.setProperty("--dragon-mid-x", `${flight.midX}px`);
+            dragon.style.setProperty("--dragon-mid-y", `${flight.midY}px`);
+            dragon.style.setProperty("--dragon-turn", `${flight.turn}deg`);
+            dragon.style.setProperty("--dragon-hue", flight.hue);
+            dragon.style.animationDelay = `${flight.delay}ms`;
+            fireworks.append(dragon);
+          });
+
+          document.body.append(fireworks);
+          window.setTimeout(() => fireworks.remove(), 2300);
+        }
+
+        function animatePhotoGridReorder(reorder, movedCard) {
+          const cards = [...photoGrid.querySelectorAll(".photo-card")];
+          const previousOrder = cards.map((card) => card.dataset.photoId);
+          const previousPositions = new Map(cards.map((card) => [card, card.getBoundingClientRect()]));
+          reorder();
+          const currentOrder = [...photoGrid.querySelectorAll(".photo-card")].map((card) => card.dataset.photoId);
+          const orderChanged = currentOrder.some((id, index) => id !== previousOrder[index]);
+          if (!orderChanged) {
+            return;
+          }
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+          }
+
+          if (movedCard && Date.now() - lastPhotoSparkAt > 450) {
+            createPhotoSparkBurst(movedCard);
+            lastPhotoSparkAt = Date.now();
+          }
+
+          cards.forEach((card) => {
+            const previous = previousPositions.get(card);
+            const current = card.getBoundingClientRect();
+            const offsetX = previous.left - current.left;
+            const offsetY = previous.top - current.top;
+            if (Math.abs(offsetX) < 1 && Math.abs(offsetY) < 1) {
+              return;
+            }
+            const turn = offsetX < 0 ? -5 : offsetX > 0 ? 5 : 0;
+            card.animate([
+              { transform: `translate3d(${offsetX}px, ${offsetY}px, 0) rotateY(${turn}deg) scale(.96)` },
+              { transform: "translate3d(0, 0, 0) rotateY(0deg) scale(1)" }
+            ], {
+              duration: 360,
+              easing: "cubic-bezier(.2, .75, .25, 1)"
+            });
+          });
+        }
+
+        function applyPhotoOrder(order) {
+          const cards = [...photoGrid.querySelectorAll(".photo-card")];
+          const cardsById = new Map(cards.map((card) => [card.dataset.photoId, card]));
+          const orderedCards = order.map((id) => cardsById.get(id)).filter(Boolean);
+          const orderedIds = new Set(orderedCards.map((card) => card.dataset.photoId));
+          cards.filter((card) => !orderedIds.has(card.dataset.photoId)).forEach((card) => orderedCards.push(card));
+          orderedCards.forEach((card) => photoGrid.append(card));
+          updatePhotoOrderButtons();
+        }
+
+        function savePhotoOrder() {
+          try {
+            window.localStorage.setItem(
+              photoOrderStorageKey,
+              JSON.stringify([...photoGrid.querySelectorAll(".photo-card")].map((card) => card.dataset.photoId))
+            );
+            return true;
+          } catch (error) {
+            console.error("Could not save photo order in this browser.", error);
+            photoManageStatus.textContent = "Could not save the photo order in this browser. Check browser storage settings and try again.";
+            return false;
+          }
+        }
+
+        function movePhotoCard(card, direction) {
+          const visibleCards = [...photoGrid.querySelectorAll(".photo-card:not([hidden])")];
+          const currentIndex = visibleCards.indexOf(card);
+          const targetCard = visibleCards[currentIndex + direction];
+          if (!targetCard) {
+            return;
+          }
+
+          const previousOrder = [...photoGrid.querySelectorAll(".photo-card")].map((item) => item.dataset.photoId);
+          animatePhotoGridReorder(() => {
+            if (direction < 0) {
+              photoGrid.insertBefore(card, targetCard);
+            } else {
+              photoGrid.insertBefore(targetCard, card);
+            }
+          }, card);
+
+          if (!savePhotoOrder()) {
+            applyPhotoOrder(previousOrder);
+            return;
+          }
+          updatePhotoOrderButtons();
+          photoManageStatus.textContent = `Photo moved ${direction < 0 ? "up" : "down"}. Gallery order saved in this browser.`;
+        }
+
+        photoGrid.addEventListener("dragstart", (event) => {
+          if (!(event.target instanceof Element) || event.target.closest(".photo-manage-controls button")) {
+            event.preventDefault();
+            return;
+          }
+          const card = event.target.closest(".photo-card[draggable='true']");
+          if (!card) {
+            event.preventDefault();
+            return;
+          }
+          draggedPhotoCard = card;
+          photoOrderBeforeDrag = [...photoGrid.querySelectorAll(".photo-card")].map((item) => item.dataset.photoId);
+          card.classList.add("is-dragging");
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", card.dataset.photoId);
+        });
+
+        photoGrid.addEventListener("dragover", (event) => {
+          if (!draggedPhotoCard || !(event.target instanceof Element)) {
+            return;
+          }
+          const targetCard = event.target.closest(".photo-card");
+          if (!targetCard || targetCard === draggedPhotoCard || targetCard.hidden) {
+            return;
+          }
+          event.preventDefault();
+          const bounds = targetCard.getBoundingClientRect();
+          const afterTarget = event.clientY > bounds.top + bounds.height / 2
+            || (Math.abs(event.clientY - (bounds.top + bounds.height / 2)) < bounds.height / 2
+              && event.clientX > bounds.left + bounds.width / 2);
+          animatePhotoGridReorder(() => {
+            photoGrid.insertBefore(draggedPhotoCard, afterTarget ? targetCard.nextSibling : targetCard);
+          }, draggedPhotoCard);
+        });
+
+        photoGrid.addEventListener("dragend", () => {
+          if (!draggedPhotoCard) {
+            return;
+          }
+          draggedPhotoCard.classList.remove("is-dragging");
+          const currentOrder = [...photoGrid.querySelectorAll(".photo-card")].map((card) => card.dataset.photoId);
+          const moved = currentOrder.some((id, index) => id !== photoOrderBeforeDrag[index]);
+          const draggedPhotoId = draggedPhotoCard.dataset.photoId;
+          draggedPhotoCard = null;
+          if (moved) {
+            recentlyDraggedPhotoId = draggedPhotoId;
+            lastPhotoDragAt = Date.now();
+            if (savePhotoOrder()) {
+              photoManageStatus.textContent = "Photo moved to its new position. Gallery order saved in this browser.";
+            } else {
+              applyPhotoOrder(photoOrderBeforeDrag);
+            }
+          }
+          photoOrderBeforeDrag = null;
+          updatePhotoOrderButtons();
+        });
+
+        function restoreSavedPhotoOrder() {
+          try {
+            const savedOrder = window.localStorage.getItem(photoOrderStorageKey);
+            if (savedOrder) {
+              const parsedOrder = JSON.parse(savedOrder);
+              if (!Array.isArray(parsedOrder) || parsedOrder.some((id) => typeof id !== "string")) {
+                throw new TypeError("Saved photo order must be an array of photo IDs.");
+              }
+              applyPhotoOrder(parsedOrder);
+            } else {
+              applyPhotoOrder(defaultPhotoOrder);
+            }
+          } catch (error) {
+            console.error("Could not load saved photo order.", error);
+            photoManageStatus.textContent = "Saved photo order could not be loaded. Use Reset changes to restore the gallery.";
+            applyPhotoOrder(defaultPhotoOrder);
+          }
         }
 
         async function loadUploadedPhotos() {
           try {
-            const uploadedPhotos = await getUploadedPhotos();
+            let uploadedPhotos = [];
+            try {
+              const response = await fetch("/api/photos", { cache: "no-store" });
+              if (response.ok) {
+                uploadedPhotos = await response.json();
+              }
+            } catch (error) {
+              console.error("Could not load server-saved photos.", error);
+            }
+
+            if (!uploadedPhotos.length) {
+              uploadedPhotos = await getUploadedPhotos();
+            }
             uploadedPhotos.sort((first, second) => first.createdAt - second.createdAt);
             uploadedPhotos.forEach((photo) => {
-              if (!photo || typeof photo.id !== "string" || !(photo.blob instanceof Blob) || typeof photo.title !== "string" || typeof photo.caption !== "string" || typeof photo.createdAt !== "number") {
+              if (!photo || typeof photo.id !== "string" || (!photo.url && !(photo.blob instanceof Blob)) || typeof photo.title !== "string" || typeof photo.caption !== "string" || typeof photo.createdAt !== "number") {
                 throw new TypeError("A saved uploaded photo has an invalid format.");
               }
               initialPhotoDetails.set(photo.id, { title: photo.title, caption: photo.caption });
@@ -458,9 +727,11 @@ const flower = document.querySelector("#flower");
               addPhotoManagementControls(card);
             });
           } catch (error) {
-            console.error("Could not load photos saved in this browser.", error);
-            photoManageStatus.textContent = "Photos saved in this browser could not be loaded. Check browser storage settings and reload.";
+            console.error("Could not load saved photos.", error);
+            photoManageStatus.textContent = "Saved photos could not be loaded. Check server and browser storage, then reload.";
           }
+          defaultPhotoOrder = [...photoGrid.querySelectorAll(".photo-card")].map((card) => card.dataset.photoId);
+          restoreSavedPhotoOrder();
         }
 
         function renderPhotoCard(card) {
@@ -505,6 +776,10 @@ const flower = document.querySelector("#flower");
         }
 
         photoCards.forEach((card) => {
+          card.draggable = true;
+          card.querySelectorAll("img").forEach((image) => {
+            image.draggable = false;
+          });
           renderPhotoCard(card);
           addPhotoManagementControls(card);
         });
@@ -520,9 +795,10 @@ const flower = document.querySelector("#flower");
               controls.hidden = !managing;
             }
           });
+          updatePhotoOrderButtons();
           photoManageStatus.textContent = managing
-            ? "Edit titles or captions, or hide a photo. Changes are saved only in this browser."
-            : "Added photos and edits are saved only in this browser.";
+            ? "Drag photos into place or use Move up/down. Edit details and hide photos here too; changes are saved in this browser."
+            : "Photo order, edits, and hidden-photo choices are saved only in this browser.";
         });
 
         photoAddButton.addEventListener("click", () => photoAddInput.click());
@@ -534,7 +810,7 @@ const flower = document.querySelector("#flower");
 
           let addedCount = 0;
           const failedFiles = [];
-          photoManageStatus.textContent = `Adding ${files.length} photo${files.length === 1 ? "" : "s"} to this browser...`;
+          photoManageStatus.textContent = `Uploading ${files.length} photo${files.length === 1 ? "" : "s"} permanently...`;
 
           for (const file of files) {
             if (!supportedPhotoTypes.has(file.type)) {
@@ -542,21 +818,39 @@ const flower = document.querySelector("#flower");
               continue;
             }
 
-            const photo = {
-              id: `uploaded-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-              title: file.name.replace(/\.[^.]+$/, "") || file.name,
-              caption: "",
-              blob: file.slice(0, file.size, file.type),
-              createdAt: Date.now()
-            };
-
             try {
-              await storeUploadedPhoto(photo);
+              const formData = new FormData();
+              formData.append("photo", file);
+              const response = await fetch("/api/photos/upload", {
+                method: "POST",
+                body: formData
+              });
+              let photo;
+              if (response.ok) {
+                const result = await response.json();
+                photo = result.photos?.[0];
+              } else {
+                const fallbackPhoto = {
+                  id: `uploaded-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+                  title: file.name.replace(/\.[^.]+$/, "") || file.name,
+                  caption: "",
+                  blob: file.slice(0, file.size, file.type),
+                  createdAt: Date.now()
+                };
+                await storeUploadedPhoto(fallbackPhoto);
+                photo = fallbackPhoto;
+              }
+              if (!photo) {
+                throw new Error("The server did not return the uploaded photo.");
+              }
               initialPhotoDetails.set(photo.id, { title: photo.title, caption: photo.caption });
               const card = createUploadedPhotoCard(photo);
               photoGrid.append(card);
               renderPhotoCard(card);
               addPhotoManagementControls(card);
+              card.querySelector("img").draggable = false;
+              defaultPhotoOrder.push(photo.id);
+              restoreSavedPhotoOrder();
               addedCount += 1;
             } catch (error) {
               console.error(`Could not save uploaded photo "${file.name}".`, error);
@@ -568,7 +862,7 @@ const flower = document.querySelector("#flower");
           if (failedFiles.length) {
             photoManageStatus.textContent = `${addedCount} photo${addedCount === 1 ? "" : "s"} added. Could not add: ${failedFiles.join(", ")}. Use JPG, PNG, GIF, WebP, or AVIF images and check browser storage.`;
           } else {
-            photoManageStatus.textContent = `${addedCount} photo${addedCount === 1 ? "" : "s"} added and saved only in this browser.`;
+            photoManageStatus.textContent = `${addedCount} photo${addedCount === 1 ? "" : "s"} uploaded. Gallery order is saved in this browser.`;
           }
         });
 
@@ -601,6 +895,7 @@ const flower = document.querySelector("#flower");
           }
           try {
             window.localStorage.removeItem(photoStorageKey);
+            window.localStorage.removeItem(photoOrderStorageKey);
           } catch (error) {
             console.error("Could not reset saved photo edits.", error);
             photoManageStatus.textContent = "Could not reset changes in this browser. Check browser storage settings and try again.";
@@ -608,6 +903,7 @@ const flower = document.querySelector("#flower");
           }
           photoChanges = new Map();
           photoGrid.querySelectorAll(".photo-card").forEach(renderPhotoCard);
+          applyPhotoOrder(defaultPhotoOrder);
           photoManageStatus.textContent = "Photo changes reset. The original gallery is restored.";
         });
 
@@ -621,6 +917,11 @@ const flower = document.querySelector("#flower");
         photoGrid.addEventListener("click", (event) => {
           const button = event.target instanceof Element ? event.target.closest(".photo-open") : null;
           if (!button) {
+            return;
+          }
+          const card = button.closest(".photo-card");
+          if (card?.dataset.photoId === recentlyDraggedPhotoId && Date.now() - lastPhotoDragAt < 500) {
+            recentlyDraggedPhotoId = null;
             return;
           }
           const thumbnail = button.querySelector("img");
@@ -1697,23 +1998,33 @@ const flower = document.querySelector("#flower");
 
     const resumeText = [
         "Vamsi Krishna",
-        "Python Developer | Bengaluru, Karnataka, India",
+        "Python Developer",
+        "Bengaluru, Karnataka, India | +91 9963138413",
         "Email: vamsikrishna20091@gmail.com",
         "LinkedIn: https://www.linkedin.com/in/vamsikrishna20091/",
         "GitHub: https://github.com/vamsikrishna20091-cloud",
+        "Portfolio: https://vamsikrishna-portfolio.onrender.com/",
         "",
         "PROFESSIONAL SUMMARY",
-        "Python Developer (B.Tech ECE, 2025) with Python Full Stack training and three internships in Python, machine learning, and cloud development. Skilled in Django and Flask, Django ORM, secure REST API development, JavaScript, HTML5, React.js, Docker, CI/CD, Git, pytest, testing, debugging, and Agile/Scrum. Solved 50+ Python problems and mentored learners.",
+        "Python Developer (B.Tech ECE, 2025) with Python Full Stack training and three internships in Python, data analytics, and web development. Skilled in Django and Flask, with hands-on Django ORM experience and secure REST API development using JWT authentication and role-based authorization. Connects React.js, JavaScript, and HTML5 front ends with Python back-end logic. Built a video streaming platform supporting 1,000+ concurrent users and a Flask chatbot API with under 200 ms average response time. Familiar with Python OOP, pytest, debugging, and Agile/Scrum. Seeking a Python Developer role to write scalable, well-tested back-end code.",
         "",
         "PROJECTS",
-        "Cloud-Based Video Streaming Platform | Python, Django, Flask, Node.js, React.js, MySQL, REST API, JWT, AWS, Git",
-        "Supported 1,000+ concurrent users and 10,000+ daily API requests. Stored 500+ videos in AWS S3 with 99.9% availability. Reduced buffering latency by 45% using CloudFront. Deployed with EC2 auto-scaling for 99.9% uptime and traffic spikes up to 3x baseline.",
+        "Automated Helmet Detection and Fine Issuance System | Python, YOLOv8, OpenCV, Deep Learning, Computer Vision, Arduino, Bluetooth",
+        "Built a real-time helmet detection system using YOLOv8 and OpenCV, achieving 94%+ accuracy at 30+ FPS on live traffic video. ML-based license plate recognition cut manual review time by 70%. Arduino and Bluetooth fine issuance cut manual enforcement effort by 60%.",
+        "Cloud-Based Video Streaming Platform | Python, Django, Flask, React.js, MySQL, REST API, JWT, AWS EC2/S3/CloudFront, Git",
+        "Supported 1,000+ concurrent users and 10,000+ daily API requests. Stored 500+ videos in AWS S3 with 99.9% availability. Reduced buffering latency by 45% using CloudFront. Deployed on AWS EC2 with auto-scaling for 99.9% uptime and traffic spikes up to 3x baseline. Implemented JWT authentication and role-based authorization. Tested login, JWT, and streaming endpoints using Postman.",
         "ConvoMind - AI Dialogue Engine | Python, Flask, REST API, NLP, BERT, GPT-2, Hugging Face, HTML5, CSS3, JavaScript",
-        "Supported 500+ concurrent sessions with average API latency under 200 ms. NLP preprocessing improved accuracy by 35% over baseline. Responsive multi-turn chat interface with 95%+ uptime.",
-        "Helmet Detection and Fine Issuance | Python, YOLOv8, OpenCV, Deep Learning, Computer Vision, Arduino, Bluetooth",
-        "94%+ accuracy at 30+ FPS on live traffic video. ML-based license plate recognition cut manual review time by 70%; Arduino and Bluetooth fine issuance cut manual enforcement effort by 60%.",
+        "Supported 500+ concurrent user sessions with average API latency under 200 ms. Added tokenization, intent classification, and entity recognition, improving accuracy by 35% over baseline. Built a responsive interface for real-time, multi-turn chat with 95%+ uptime. Tested and debugged chatbot endpoints using Postman.",
+        "Automated Solar Charging System for Smartphones | Solar Panel, Automation, Smartphone Charging",
+        "Designed a solar-powered system that charges smartphones automatically without manual control.",
         "",
         "EXPERIENCE",
+        "Data Analytics and Web Development Intern | YBI Foundation",
+        "Performed data cleaning and data visualization as part of data analytics work. Built web pages using HTML5, CSS3, and JavaScript.",
+        "Python Intern | InternPe",
+        "Strengthened Python programming and problem-solving skills through hands-on tasks. Practised Python fundamentals, including functions, OOP, and data structures.",
+        "Full Stack Developer Intern | Coursera",
+        "Worked on full stack web development, building both front-end and back-end components. Used Python, JavaScript, HTML5, and CSS3 to connect user-facing features with server-side logic.",
         "Cloud Application Developer | Rooman Technologies | Sep 2024-Feb 2025",
         "Built scalable Python back-end components, integrated cloud services, used CI/CD, and helped deploy applications on AWS, Azure, and Google Cloud Platform.",
         "Machine Learning Intern | Celestial V Solutions | Nov 2023",
@@ -1722,7 +2033,14 @@ const flower = document.querySelector("#flower");
         "Strengthened Python programming and problem-solving skills and mentored learners.",
         "",
         "SKILLS",
-        "Python, SQL, JavaScript, TypeScript, HTML5, CSS3, Django, Flask, FastAPI, REST APIs, Node.js, React.js, Bootstrap, MySQL, PostgreSQL, MongoDB, Oracle SQL, Django ORM, AWS EC2/S3/CloudFront, Docker, CI/CD, GitHub Actions, Jenkins, Git, pytest, unittest, unit testing, API testing, Postman, data cleaning, data visualization, Pandas, NumPy, Matplotlib, Scikit-learn, OpenCV, Hugging Face.",
+        "Languages: Python (OOP), SQL, JavaScript, TypeScript, HTML5, CSS3",
+        "Back-End: Django, Flask, FastAPI, REST APIs",
+        "Front-End: React.js, Bootstrap",
+        "Databases: MySQL, PostgreSQL, Oracle SQL, Django ORM",
+        "Security: JWT Authentication, Role-Based Authorization",
+        "Testing: pytest, unittest, Postman",
+        "Python Libraries: Pandas, NumPy, Matplotlib, Scikit-learn, OpenCV, Hugging Face",
+        "Methodologies: Agile, Scrum",
         "",
         "EDUCATION",
         "B.Tech, Electronics and Communication Engineering | Sree Vidyanikethan Engineering College, Tirupati | 2022-2025 | CGPA 7.49",
@@ -1733,7 +2051,13 @@ const flower = document.querySelector("#flower");
         "Python Full Stack Development | PySpiders Training Institute",
         "Data Analytics Virtual Experience Program | Deloitte",
         "Data Analytics | YBI Foundation",
-        "Data Analytics | Coursera"
+        "Data Analytics | Coursera",
+        "",
+        "ACHIEVEMENTS",
+        "Member, IETE Student Forum (ISF), Institution of Electronics and Telecommunication Engineers, ECE branch.",
+        "",
+        "SOFT SKILLS",
+        "Communication, teamwork, problem solving, time management, adaptability, quick learning"
     ].join("\n");
     const resumeToggle = document.querySelector("#resume-download");
     const resumeEditorPanel = document.querySelector("#resume-editor");

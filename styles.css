@@ -734,7 +734,7 @@
     .skill-group h3 { display: flex; align-items: center; gap: .55rem; }
     .skill-group h3::before { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gradient); content: ""; }
     .education-card .education-year { display: inline-block; margin-top: .4rem; color: var(--accent); font-size: .82rem; font-weight: 750; }
-    .photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+    .photo-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 1rem; perspective: 1100px; }
     .photo-card {
       overflow: hidden;
       margin: 0;
@@ -742,9 +742,67 @@
       border-radius: 15px;
       background: linear-gradient(155deg, var(--surface), color-mix(in srgb, var(--surface-raised) 74%, var(--page-secondary) 26%));
       box-shadow: var(--shadow), 0 0 24px color-mix(in srgb, var(--accent) 10%, transparent);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
     .photo-card:hover { transform: translateY(-4px); border-color: var(--page-secondary); box-shadow: var(--shadow), 0 16px 38px color-mix(in srgb, var(--page-secondary) 24%, transparent); }
+    .photo-card[draggable="true"] .photo-open { cursor: grab; }
+    .photo-card.is-dragging { opacity: .55; cursor: grabbing; box-shadow: var(--shadow), 0 22px 48px color-mix(in srgb, var(--page-secondary) 35%, transparent); }
+    .photo-fireworks { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+    .photo-firework-ring {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: 18px;
+      height: 18px;
+      border: 3px solid hsl(var(--hue) 100% 62%);
+      border-radius: 50%;
+      box-shadow: 0 0 24px hsl(var(--hue) 100% 62% / 90%);
+      animation: photo-firework-ring 1700ms ease-out both;
+    }
+    .photo-firework-particle {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: hsl(var(--hue) 100% 62%);
+      box-shadow: 0 0 22px hsl(var(--hue) 100% 62% / 95%);
+      animation: photo-firework-particle 1900ms cubic-bezier(.15, .55, .3, 1) both;
+    }
+    .photo-firework-dragon {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      font-size: 40px;
+      line-height: 1;
+      filter: hue-rotate(var(--dragon-hue)) drop-shadow(0 0 12px #fff3a8);
+      opacity: 0;
+      animation: photo-dragon-flight 1900ms cubic-bezier(.2, .75, .25, 1) both;
+      will-change: transform, opacity;
+    }
+    @keyframes photo-firework-ring {
+      from { opacity: 1; transform: translate(-50%, -50%) scale(.4); }
+      to { opacity: 0; transform: translate(-50%, -50%) scale(15); }
+    }
+    @keyframes photo-firework-particle {
+      from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.12); }
+    }
+    @keyframes photo-dragon-flight {
+      0% { opacity: 0; transform: translate(-50%, -50%) rotate(-12deg) scale(.25); }
+      16% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+      68% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dragon-mid-x)), calc(-50% + var(--dragon-mid-y))) rotate(var(--dragon-turn)) scale(.88);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dragon-dx)), calc(-50% + var(--dragon-dy))) rotate(var(--dragon-turn)) scale(.62);
+      }
+    }
     .photo-open {
       display: block;
       width: 100%;
@@ -763,6 +821,7 @@
     .photo-manage-toolbar p { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .82rem; }
     .photo-manage-controls { display: flex; flex-wrap: wrap; gap: .5rem; padding: .7rem; }
     .photo-manage-controls[hidden], .photo-manage-toolbar [hidden] { display: none; }
+    .photo-order-button:disabled { opacity: .5; cursor: not-allowed; }
     .photo-delete-button { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent); }
     .photo-edit-dialog, .contact-edit-dialog {
       width: min(92vw, 480px);
