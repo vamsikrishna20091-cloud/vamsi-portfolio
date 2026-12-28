@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: vamsi-portfolio
+    name: vamsikrishna-portfolio
     runtime: python
     plan: free
     buildCommand: echo "No build step required"
