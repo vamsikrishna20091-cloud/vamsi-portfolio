@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10101b">
   <meta name="description" content="Vamsi Krishna, Python Developer in Bengaluru. Education information.">
   <title>Education | Vamsi Krishna | Python Developer</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=navigation-previous-v17">
 </head>
 <body data-page="education">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,47 +37,83 @@
 <p class="back-home-row"><a class="button" href="index.html#home"><span aria-hidden="true">←</span> Back to Home</a></p>
 <section class="section" id="education" aria-labelledby="education-title">
         <div class="section-heading">
-          <h2 id="education-title">Education &amp; certifications</h2>
+          <div class="section-heading-row">
+            <h2 id="education-title">Education &amp; certifications</h2>
+            <button class="button button-primary section-add-button" id="education-add-button" type="button" aria-label="Add an education entry" aria-controls="education-add-dialog">+</button>
+          </div>
+          <p class="section-add-status" id="education-add-status" aria-live="polite">Tap an entry to preview it and show Delete. Deletions are saved only in this browser.</p>
         </div>
-        <div class="grid">
-          <article class="card education-card">
+        <div class="grid" id="education-list">
+          <article class="card education-card" data-entry-id="btech-ec">
             <h3>B.Tech, Electronics and Communication Engineering</h3>
             <p>Sree Vidyanikethan Engineering College, Tirupati · CGPA 7.49</p>
             <span class="education-year">2022 – 2025</span>
           </article>
-          <article class="card education-card">
+          <article class="card education-card" data-entry-id="diploma-ec">
             <h3>Diploma, Electronics and Communication Engineering</h3>
             <p>Sree Vidyanikethan Engineering College, Tirupati · CGPA 6.87</p>
             <span class="education-year">2019 – 2022</span>
           </article>
-          <article class="card education-card">
+          <article class="card education-card" data-entry-id="class-x">
             <h3>Class X (Secondary School)</h3>
             <p>Sri Chaitanya Children’s Academy · CGPA 9.3</p>
             <span class="education-year">2019</span>
           </article>
-          <article class="card">
+          <article class="card" data-entry-id="python-full-stack-certification">
             <h3>Python Full Stack Development</h3>
             <p>PySpiders Training Institute · Python, SQL, Django, Flask, REST API</p>
           </article>
-          <article class="card">
+          <article class="card" data-entry-id="deloitte-data-analytics">
             <h3>Data Analytics Virtual Experience Program</h3>
             <p>Deloitte</p>
           </article>
-          <article class="card">
+          <article class="card" data-entry-id="ybi-data-analytics">
             <h3>Data Analytics</h3>
             <p>YBI Foundation · Data cleaning and data visualization</p>
           </article>
-          <article class="card">
+          <article class="card" data-entry-id="coursera-data-analytics">
             <h3>Data Analytics</h3>
             <p>Coursera</p>
           </article>
         </div>
+        <dialog class="contact-edit-dialog entry-preview-dialog" id="education-preview-dialog" aria-label="Education preview">
+          <div class="project-preview-toolbar">
+            <button class="button button-primary entry-preview-delete-button" id="education-preview-delete" type="button" hidden>Delete</button>
+            <button class="button" id="education-preview-close" type="button">Close</button>
+          </div>
+          <div id="education-preview-content"></div>
+        </dialog>
+        <dialog class="contact-edit-dialog portfolio-edit-dialog" id="education-add-dialog" aria-labelledby="education-add-title">
+          <form id="education-add-form">
+            <h3 id="education-add-title">Add education or certification</h3>
+            <label for="education-add-title-input">Degree or certification</label>
+            <input id="education-add-title-input" name="title" type="text" maxlength="120" required>
+            <label for="education-add-institution">Institution</label>
+            <input id="education-add-institution" name="institution" type="text" maxlength="150" required>
+            <label for="education-add-details">Details (optional)</label>
+            <textarea id="education-add-details" name="details" rows="3" maxlength="500" placeholder="Grade, focus, or topics"></textarea>
+            <label for="education-add-period">Year or period (optional)</label>
+            <input id="education-add-period" name="period" type="text" maxlength="60" placeholder="For example, 2022 – 2025">
+            <p>Education entries you add are saved only in this browser; they are not published to other visitors.</p>
+            <p id="education-add-form-status" aria-live="polite"></p>
+            <div class="photo-edit-actions">
+              <button class="button button-primary" type="submit">Save entry</button>
+              <button class="button" id="education-add-cancel" type="button">Cancel</button>
+            </div>
+            <section class="custom-entry-manager" aria-labelledby="education-delete-title">
+              <h4 id="education-delete-title">Delete an entry you added</h4>
+              <div class="custom-entry-delete-list" id="education-delete-list" aria-live="polite"></div>
+            </section>
+          </form>
+        </dialog>
       </section>
     </div>
   </main>
 <footer>
     <div class="shell"><p>© <span id="year"></span> Vamsi Krishna · Portfolio site</p></div>
   </footer>
-  <script src="portfolio.js" defer></script>
+  <a class="button button-primary previous-page-link" href="skills.html#skills" aria-label="Previous page: Skills"><span aria-hidden="true">←</span> Previous: Skills</a>
+  <a class="button button-primary next-page-link" href="photos.html" aria-label="Next page: Photos">Next: Photos <span aria-hidden="true">→</span></a>
+  <script src="portfolio.js?v=portfolio-preview-v15" defer></script>
 </body>
 </html>

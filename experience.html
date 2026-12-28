@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10101b">
   <meta name="description" content="Vamsi Krishna, Python Developer in Bengaluru. Experience information.">
   <title>Experience | Vamsi Krishna | Python Developer</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=navigation-previous-v17">
 </head>
 <body data-page="experience">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,11 +37,15 @@
 <p class="back-home-row"><a class="button" href="index.html#home"><span aria-hidden="true">←</span> Back to Home</a></p>
 <section class="section" id="experience" aria-labelledby="experience-title">
         <div class="section-heading">
-          <h2 id="experience-title">Internships</h2>
+          <div class="section-heading-row">
+            <h2 id="experience-title">Internships</h2>
+            <button class="button button-primary section-add-button" id="internship-add-button" type="button" aria-label="Add an internship" aria-controls="internship-add-dialog">+</button>
+          </div>
           <p>Professional experience, newest first.</p>
+          <p class="section-add-status" id="internship-add-status" aria-live="polite">Tap an internship to preview it and show Delete. Deletions are saved only in this browser.</p>
         </div>
-        <div class="timeline">
-          <article class="card experience-card">
+        <div class="timeline" id="internship-list">
+          <article class="card experience-card" data-entry-id="rooman-cloud-developer">
             <div class="experience-date">Sep 2024 – Feb 2025</div>
             <div>
               <h3 class="experience-title">Cloud Application Developer</h3>
@@ -49,7 +53,7 @@
               <p>Built scalable Python back-end components and integrated them with cloud services. Used CI/CD pipelines to streamline deployment and version control, and helped develop and deploy applications on AWS, Azure, and Google Cloud Platform.</p>
             </div>
           </article>
-          <article class="card experience-card">
+          <article class="card experience-card" data-entry-id="celestial-machine-learning-intern">
             <div class="experience-date">Nov 2023</div>
             <div>
               <h3 class="experience-title">Machine Learning Intern</h3>
@@ -57,7 +61,7 @@
               <p>Led an end-to-end Python machine-learning project covering data preprocessing, model building, and evaluation. Analyzed real-time datasets with Pandas, NumPy, Matplotlib, and Scikit-learn to build and test predictive models.</p>
             </div>
           </article>
-          <article class="card experience-card">
+          <article class="card experience-card" data-entry-id="seventh-sense-intern">
             <div class="experience-date">Oct 2022</div>
             <div>
               <h3 class="experience-title">Intern</h3>
@@ -66,12 +70,44 @@
             </div>
           </article>
         </div>
+        <dialog class="contact-edit-dialog entry-preview-dialog" id="internship-preview-dialog" aria-label="Internship preview">
+          <div class="project-preview-toolbar">
+            <button class="button button-primary entry-preview-delete-button" id="internship-preview-delete" type="button" hidden>Delete</button>
+            <button class="button" id="internship-preview-close" type="button">Close</button>
+          </div>
+          <div id="internship-preview-content"></div>
+        </dialog>
+        <dialog class="contact-edit-dialog portfolio-edit-dialog" id="internship-add-dialog" aria-labelledby="internship-add-title">
+          <form id="internship-add-form">
+            <h3 id="internship-add-title">Add an internship</h3>
+            <label for="internship-add-role">Role</label>
+            <input id="internship-add-role" name="role" type="text" maxlength="100" required>
+            <label for="internship-add-company">Company</label>
+            <input id="internship-add-company" name="company" type="text" maxlength="120" required>
+            <label for="internship-add-period">Period</label>
+            <input id="internship-add-period" name="period" type="text" maxlength="60" placeholder="For example, Jun 2025 – Aug 2025" required>
+            <label for="internship-add-description">Description</label>
+            <textarea id="internship-add-description" name="description" rows="4" maxlength="1000" required></textarea>
+            <p>Internships you add are saved only in this browser; they are not published to other visitors.</p>
+            <p id="internship-add-form-status" aria-live="polite"></p>
+            <div class="photo-edit-actions">
+              <button class="button button-primary" type="submit">Save internship</button>
+              <button class="button" id="internship-add-cancel" type="button">Cancel</button>
+            </div>
+            <section class="custom-entry-manager" aria-labelledby="internship-delete-title">
+              <h4 id="internship-delete-title">Delete an internship you added</h4>
+              <div class="custom-entry-delete-list" id="internship-delete-list" aria-live="polite"></div>
+            </section>
+          </form>
+        </dialog>
       </section>
     </div>
   </main>
 <footer>
     <div class="shell"><p>© <span id="year"></span> Vamsi Krishna · Portfolio site</p></div>
   </footer>
-  <script src="portfolio.js" defer></script>
+  <a class="button button-primary previous-page-link" href="projects.html#projects" aria-label="Previous page: Projects"><span aria-hidden="true">←</span> Previous: Projects</a>
+  <a class="button button-primary next-page-link" href="skills.html" aria-label="Next page: Skills">Next: Skills <span aria-hidden="true">→</span></a>
+  <script src="portfolio.js?v=portfolio-preview-v15" defer></script>
 </body>
 </html>

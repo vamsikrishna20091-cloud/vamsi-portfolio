@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10101b">
   <meta name="description" content="Vamsi Krishna, Python Developer in Bengaluru. Skills information.">
   <title>Skills | Vamsi Krishna | Python Developer</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=navigation-previous-v17">
 </head>
 <body data-page="skills">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,45 +37,77 @@
 <p class="back-home-row"><a class="button" href="index.html#home"><span aria-hidden="true">←</span> Back to Home</a></p>
 <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="section-heading">
-          <h2 id="skills-title">Technologies &amp; skills</h2>
+          <div class="section-heading-row">
+            <h2 id="skills-title">Technologies &amp; skills</h2>
+            <button class="button button-primary section-add-button" id="skill-add-button" type="button" aria-label="Add a skill group" aria-controls="skill-add-dialog">+</button>
+          </div>
           <p>Grouped from the skills and experience listed in my resume.</p>
+          <p class="section-add-status" id="skill-add-status" aria-live="polite">Tap a skill group to preview it and show Delete. Deletions are saved only in this browser.</p>
         </div>
-        <div class="grid">
-          <article class="card skill-group">
+        <div class="grid" id="skill-list">
+          <article class="card skill-group" data-entry-id="backend">
             <h3>Back end</h3>
             <p>Python, Django, Flask, FastAPI, REST APIs, Node.js, Django ORM, JWT authentication, role-based authorization</p>
           </article>
-          <article class="card skill-group">
+          <article class="card skill-group" data-entry-id="frontend">
             <h3>Front end</h3>
             <p>React.js, JavaScript, TypeScript, HTML5, CSS3, Bootstrap</p>
           </article>
-          <article class="card skill-group">
+          <article class="card skill-group" data-entry-id="python-full-stack">
             <h3>Python Full Stack Development</h3>
             <p>Python, Django, Flask, REST APIs, JavaScript, React.js, HTML5, CSS3</p>
           </article>
-          <article class="card skill-group">
+          <article class="card skill-group" data-entry-id="databases">
             <h3>Databases</h3>
             <p>SQL, MySQL, PostgreSQL, MongoDB, Oracle SQL, Object-Relational Mapping (ORM)</p>
           </article>
-          <article class="card skill-group">
+          <article class="card skill-group" data-entry-id="cloud-devops">
             <h3>Cloud &amp; DevOps</h3>
             <p>AWS EC2, S3, CloudFront, Docker, CI/CD, GitHub Actions, Jenkins, Git</p>
           </article>
-          <article class="card skill-group">
+          <article class="card skill-group" data-entry-id="testing">
             <h3>Testing</h3>
             <p>pytest, unittest, unit testing, API testing, Postman, debugging</p>
           </article>
-          <article class="card skill-group">
+          <article class="card skill-group" data-entry-id="data-ai-machine-learning">
             <h3>Data Analytics, AI &amp; Machine Learning</h3>
             <p>Data cleaning, data visualization, Pandas, NumPy, Matplotlib, Scikit-learn, OpenCV, Hugging Face</p>
           </article>
         </div>
+        <dialog class="contact-edit-dialog entry-preview-dialog" id="skill-preview-dialog" aria-label="Skill group preview">
+          <div class="project-preview-toolbar">
+            <button class="button button-primary entry-preview-delete-button" id="skill-preview-delete" type="button" hidden>Delete</button>
+            <button class="button" id="skill-preview-close" type="button">Close</button>
+          </div>
+          <div id="skill-preview-content"></div>
+        </dialog>
+        <dialog class="contact-edit-dialog portfolio-edit-dialog" id="skill-add-dialog" aria-labelledby="skill-add-title">
+          <form id="skill-add-form">
+            <h3 id="skill-add-title">Add a skill group</h3>
+            <label for="skill-add-category">Group name</label>
+            <input id="skill-add-category" name="category" type="text" maxlength="100" required>
+            <label for="skill-add-items">Skills (separate with commas)</label>
+            <textarea id="skill-add-items" name="skills" rows="4" maxlength="1000" placeholder="Python, Django, REST APIs" required></textarea>
+            <p>Skill groups you add are saved only in this browser; they are not published to other visitors.</p>
+            <p id="skill-add-form-status" aria-live="polite"></p>
+            <div class="photo-edit-actions">
+              <button class="button button-primary" type="submit">Save skill group</button>
+              <button class="button" id="skill-add-cancel" type="button">Cancel</button>
+            </div>
+            <section class="custom-entry-manager" aria-labelledby="skill-delete-title">
+              <h4 id="skill-delete-title">Delete a skill group you added</h4>
+              <div class="custom-entry-delete-list" id="skill-delete-list" aria-live="polite"></div>
+            </section>
+          </form>
+        </dialog>
       </section>
     </div>
   </main>
 <footer>
     <div class="shell"><p>© <span id="year"></span> Vamsi Krishna · Portfolio site</p></div>
   </footer>
-  <script src="portfolio.js" defer></script>
+  <a class="button button-primary previous-page-link" href="experience.html#experience" aria-label="Previous page: Experience"><span aria-hidden="true">←</span> Previous: Experience</a>
+  <a class="button button-primary next-page-link" href="education.html" aria-label="Next page: Education">Next: Education <span aria-hidden="true">→</span></a>
+  <script src="portfolio.js?v=portfolio-preview-v15" defer></script>
 </body>
 </html>

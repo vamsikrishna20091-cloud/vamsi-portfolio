@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10101b">
   <meta name="description" content="Vamsi Krishna, Python Developer in Bengaluru. Contact information.">
   <title>Contact | Vamsi Krishna | Python Developer</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=navigation-previous-v17">
 </head>
 <body data-page="contact">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,12 +46,33 @@
           <a class="button" href="https://github.com/vamsikrishna20091-cloud" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <a class="button" href="https://www.instagram.com/vamsikrishna_20091/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="contact-actions custom-contact-actions" id="custom-contact-actions" aria-label="Custom contact links"></div>
+        <div class="contact-custom-toolbar">
+          <button class="button" id="contact-add-button" type="button" aria-controls="contact-add-dialog">Add contact</button>
+          <p id="contact-add-status" aria-live="polite">Custom contact cards are saved only in this browser.</p>
+        </div>
+        <dialog class="contact-edit-dialog" id="contact-add-dialog" aria-labelledby="contact-add-title">
+          <form id="contact-add-form">
+            <h3 id="contact-add-title">Add a contact card</h3>
+            <label for="contact-add-label">Card label</label>
+            <input id="contact-add-label" name="label" type="text" maxlength="50" required>
+            <label for="contact-add-destination">Website or email</label>
+            <input id="contact-add-destination" name="destination" type="text" maxlength="500" placeholder="https://example.com or name@example.com" aria-describedby="contact-add-help" required>
+            <p id="contact-add-help">Web links open in a new tab; email addresses open your email app.</p>
+            <div class="photo-edit-actions">
+              <button class="button button-primary" type="submit">Save contact</button>
+              <button class="button" id="contact-add-cancel" type="button">Cancel</button>
+            </div>
+          </form>
+        </dialog>
       </section>
     </div>
   </main>
 <footer>
     <div class="shell"><p>© <span id="year"></span> Vamsi Krishna · Portfolio site</p></div>
   </footer>
-  <script src="portfolio.js" defer></script>
+<a class="button button-primary previous-page-link" href="photos.html#photos" aria-label="Previous page: Photos"><span aria-hidden="true">←</span> Previous: Photos</a>
+  <a class="button button-primary next-page-link" href="index.html#home" aria-label="Return to Home">Back to Home <span aria-hidden="true">↑</span></a>
+  <script src="portfolio.js?v=contact-fireworks-v4" defer></script>
 </body>
 </html>

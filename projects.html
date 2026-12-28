@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10101b">
   <meta name="description" content="Vamsi Krishna, Python Developer in Bengaluru. Projects information.">
   <title>Projects | Vamsi Krishna | Python Developer</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=navigation-previous-v17">
 </head>
 <body data-page="projects">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,11 +37,17 @@
 <p class="back-home-row"><a class="button" href="index.html#home"><span aria-hidden="true">←</span> Back to Home</a></p>
 <section class="section" id="projects" aria-labelledby="projects-title">
         <div class="section-heading">
-          <h2 id="projects-title">Featured projects</h2>
+          <div class="section-heading-row">
+            <h2 id="projects-title">Featured projects</h2>
+            <div class="section-heading-actions">
+              <button class="button button-primary section-add-button" id="project-add-button" type="button" aria-label="Add a project" aria-controls="project-add-dialog">+</button>
+            </div>
+          </div>
           <p>Problems, implementation, and reported results from my resume. Links go to my GitHub profile; project-specific repository URLs were not listed.</p>
+          <p class="project-add-status" id="project-add-status" aria-live="polite">Tap any project card to preview its details and show its Delete button. Deletions are saved only in this browser.</p>
         </div>
-        <div class="grid">
-          <article class="card project-card">
+        <div class="grid" id="project-grid">
+          <article class="card project-card" data-project-id="cloud-video">
             <span class="project-kind">Cloud · video</span>
             <h3>Cloud Video Streaming Platform</h3>
             <p><strong>Problem:</strong> Serve video content and user requests at scale with secure access and reliable playback.</p>
@@ -53,9 +59,10 @@
             </ul>
             <div class="stack"><strong>Tech stack</strong><div class="tags"><span>Python</span><span>Django</span><span>Flask</span><span>Node.js</span><span>React.js</span><span>MySQL</span><span>AWS</span><span>JWT</span></div></div>
             <a class="project-link" href="https://github.com/vamsikrishna20091-cloud" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+            <button class="button button-primary project-card-delete-button" type="button" aria-label="Delete project: Cloud Video Streaming Platform" hidden>Delete</button>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card" data-project-id="convo-mind">
             <span class="project-kind">AI · dialogue</span>
             <h3>ConvoMind AI Dialogue Engine</h3>
             <p><strong>Problem:</strong> Handle multi-turn conversations with responsive answers and relevant intent understanding.</p>
@@ -67,9 +74,10 @@
             </ul>
             <div class="stack"><strong>Tech stack</strong><div class="tags"><span>Python</span><span>Flask</span><span>REST API</span><span>NLP</span><span>BERT</span><span>GPT-2</span><span>Hugging Face</span><span>JavaScript</span></div></div>
             <a class="project-link" href="https://github.com/vamsikrishna20091-cloud" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+            <button class="button button-primary project-card-delete-button" type="button" aria-label="Delete project: ConvoMind AI Dialogue Engine" hidden>Delete</button>
           </article>
 
-          <article class="card project-card">
+          <article class="card project-card" data-project-id="helmet-detection">
             <span class="project-kind">Computer vision · IoT</span>
             <h3>Helmet Detection and Fine Issuance</h3>
             <p><strong>Problem:</strong> Detect helmet violations in live traffic and reduce manual review and enforcement work.</p>
@@ -81,14 +89,49 @@
             </ul>
             <div class="stack"><strong>Tech stack</strong><div class="tags"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Deep learning</span><span>Computer vision</span><span>Arduino</span><span>Bluetooth</span></div></div>
             <a class="project-link" href="https://github.com/vamsikrishna20091-cloud" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+            <button class="button button-primary project-card-delete-button" type="button" aria-label="Delete project: Helmet Detection and Fine Issuance" hidden>Delete</button>
           </article>
         </div>
+        <dialog class="contact-edit-dialog project-preview-dialog" id="project-preview-dialog" aria-label="Project preview">
+          <div class="project-preview-toolbar">
+            <button class="button button-primary" id="project-preview-delete" type="button">Delete</button>
+            <button class="button" id="project-preview-close" type="button">Close</button>
+          </div>
+          <div id="project-preview-content"></div>
+        </dialog>
+        <dialog class="contact-edit-dialog portfolio-edit-dialog" id="project-add-dialog" aria-labelledby="project-add-title">
+          <form id="project-add-form">
+            <h3 id="project-add-title">Add a project</h3>
+            <label for="project-add-name">Project name</label>
+            <input id="project-add-name" name="name" type="text" maxlength="100" required>
+            <label for="project-add-category">Category</label>
+            <input id="project-add-category" name="category" type="text" maxlength="60" placeholder="For example, Web · Django">
+            <label for="project-add-description">Description</label>
+            <textarea id="project-add-description" name="description" rows="4" maxlength="600" required></textarea>
+            <label for="project-add-technologies">Technologies</label>
+            <input id="project-add-technologies" name="technologies" type="text" maxlength="300" placeholder="Python, Django, SQLite">
+            <label for="project-add-url">Project link (optional)</label>
+            <input id="project-add-url" name="url" type="url" maxlength="500" placeholder="https://example.com">
+            <p>Projects you add are saved only in this browser; they are not published to other visitors.</p>
+            <p id="project-add-form-status" aria-live="polite"></p>
+            <div class="photo-edit-actions">
+              <button class="button button-primary" type="submit">Save project</button>
+              <button class="button" id="project-add-cancel" type="button">Cancel</button>
+            </div>
+            <section class="custom-entry-manager" aria-labelledby="project-delete-title">
+              <h4 id="project-delete-title">Delete a project you added</h4>
+              <div class="custom-entry-delete-list" id="project-delete-list" aria-live="polite"></div>
+            </section>
+          </form>
+        </dialog>
       </section>
     </div>
   </main>
 <footer>
     <div class="shell"><p>© <span id="year"></span> Vamsi Krishna · Portfolio site</p></div>
   </footer>
-  <script src="portfolio.js" defer></script>
+  <a class="button button-primary previous-page-link" href="about.html#about" aria-label="Previous page: About"><span aria-hidden="true">←</span> Previous: About</a>
+  <a class="button button-primary next-page-link" href="experience.html" aria-label="Next page: Experience">Next: Experience <span aria-hidden="true">→</span></a>
+  <script src="portfolio.js?v=portfolio-preview-v15" defer></script>
 </body>
 </html>

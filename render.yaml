@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: vamsi-portfolio
+    runtime: python
+    plan: free
+    buildCommand: echo "No build step required"
+    startCommand: python serve_local.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0

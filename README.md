@@ -8,20 +8,30 @@ A responsive, multi-page portfolio for Vamsi Krishna, Python Developer in Bengal
 - About, Projects, Experience, Skills, Education, Photos, and Contact pages
 - Light and dark themes with page-specific colors
 - Responsive layouts and reduced-motion support
-- Photo viewer with edit and delete controls
+- Previous and Next buttons for moving between portfolio pages
+- Equal-sized photo gallery thumbnails
+- Photo viewer with browser-only photo uploads, editing, and delete controls
+- Projects page with a `+` option to add browser-only project cards
+- Experience page with a `+` option to add browser-only internship entries
+- Skills and Education pages with `+` options to add browser-only entries
+- Contact page with browser-only custom contact cards
 - Email, LinkedIn, GitHub, and Instagram links
 
 ## Run locally
 
-Open a terminal in this folder and start Python's built-in static web server:
+Open a terminal in this folder and start the local server:
 
 ```powershell
-python -m http.server 8000
+python serve_local.py
 ```
 
-Then open [http://localhost:8000](http://localhost:8000) in a browser. Stop the server with `Ctrl+C`.
+Then open [http://localhost:8000](http://localhost:8000) or [http://localhost:8000/VAMSIKRISHNAPORTFOLIO/](http://localhost:8000/VAMSIKRISHNAPORTFOLIO/) in a browser. Stop the server with `Ctrl+C`.
 
-The site is static; no package installation or build step is required.
+The pages are static HTML served by a small Python server. No packages or build step are required.
+
+## Deploy on Render
+
+The root `render.yaml` configures this repository as a Render Web Service. In Render, create a new Blueprint and select this GitHub repository. Render will build and start the service from that configuration. After deployment, open the URL Render provides; the portfolio also supports the `/VAMSIKRISHNAPORTFOLIO/` path.
 
 ## Project files
 
@@ -33,4 +43,14 @@ The site is static; no package installation or build step is required.
 
 ## Photo management note
 
-Photo edits and removals are stored in the current browser only. They do not modify the original image files or publish changes for other visitors. Use **Reset changes** on the Photos page to restore the original gallery in that browser.
+Photo uploads are stored in the current browser's IndexedDB; edits and hidden-photo choices are stored in local storage. They are not uploaded to the server or shared with other visitors. Use **Reset changes** on the Photos page to restore photo edits and hidden photos.
+
+Custom contact cards are stored in local storage in the current browser only. They accept website URLs and email addresses and are not published to other visitors. Saving a card plays a rainbow celebration, unless reduced motion is enabled.
+
+Custom project cards are stored in local storage in the current browser only. They are not published to other visitors.
+
+Custom internship entries are stored in local storage in the current browser only. They are not published to other visitors.
+
+Custom skill groups and education entries are stored in local storage in the current browser only. They are not published to other visitors.
+
+Use the `+` dialog to add or delete custom projects, internships, skill groups, and education entries. Newly added entries show the date they were added. The dialog stays open after saving, and the new entry immediately appears with its Delete button. Tap a card on Projects, Experience, Skills, or Education to open its details in a preview and reveal Delete in the card's top-right corner. Delete is also available in the preview. Deletions are saved only in the current browser.
