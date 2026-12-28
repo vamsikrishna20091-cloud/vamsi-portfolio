@@ -337,6 +337,10 @@
     .home-highlight:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 16%, transparent); }
     .home-highlight-number { flex: 0 0 auto; color: var(--accent); font-size: 1.8rem; font-weight: 850; letter-spacing: -.06em; line-height: 1; }
     .home-highlight-label { color: var(--muted); font-size: .78rem; line-height: 1.4; }
+    .achievements-section { margin-bottom: 2.8rem; }
+    .achievement-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .achievement-card { overflow: hidden; }
+    .achievement-value { display: block; margin: 0 0 .75rem; color: var(--accent); font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 850; letter-spacing: -.055em; line-height: 1; }
     .page-carousel { margin-block: 2rem 4rem; }
     .page-carousel-widget { width: min(820px, 100%); margin-inline: auto; }
     .carousel-viewport { overflow: hidden; border-radius: 20px; touch-action: pan-y; }

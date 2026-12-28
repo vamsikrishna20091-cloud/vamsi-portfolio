@@ -45,7 +45,7 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
 
     def load_photo_manifest(self):
         try:
-            with open(PHOTO_MANIFEST, "r", encoding="utf-8") as manifest_file:
+            with open(PHOTO_MANIFEST, "r", encoding="utf-8-sig") as manifest_file:
                 photos = json.load(manifest_file)
                 return photos if isinstance(photos, list) else []
         except (FileNotFoundError, json.JSONDecodeError):

@@ -5,6 +5,7 @@ A responsive, multi-page portfolio for Vamsi Krishna, Python Developer in Bengal
 ## Features
 
 - Home page with an animated skill flower and portfolio section carousel
+- Home page achievements section highlighting established project results and milestones
 - About, Projects, Experience, Skills, Education, Photos, and Contact pages
 - Light and dark themes with page-specific colors
 - Responsive layouts and reduced-motion support

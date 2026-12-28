@@ -1,1 +1,37 @@
-﻿[]
+﻿[
+  {
+    "id": "uploaded-vamsi-car-outdoors",
+    "title": "Outdoors by the car",
+    "caption": "A relaxed moment outdoors among the trees.",
+    "url": "assets/uploads/vamsi-car-outdoors.jpeg",
+    "createdAt": 1798450000001
+  },
+  {
+    "id": "uploaded-college-class-group",
+    "title": "College classroom group",
+    "caption": "A group photo with classmates.",
+    "url": "assets/uploads/college-class-group.jpeg",
+    "createdAt": 1798450000002
+  },
+  {
+    "id": "uploaded-college-group-photo",
+    "title": "College group photo",
+    "caption": "A group photo at college.",
+    "url": "assets/uploads/college-group-photo.jpeg",
+    "createdAt": 1798450000003
+  },
+  {
+    "id": "uploaded-outdoor-portrait",
+    "title": "Outdoor portrait",
+    "caption": "A portrait outdoors.",
+    "url": "assets/uploads/outdoor-portrait.jpeg",
+    "createdAt": 1798450000004
+  },
+  {
+    "id": "uploaded-graduation-day-medal",
+    "title": "Graduation day",
+    "caption": "Graduation day at Sree Vidyanikethan Engineering College.",
+    "url": "assets/uploads/graduation-day-medal.jpeg",
+    "createdAt": 1798450000005
+  }
+]
