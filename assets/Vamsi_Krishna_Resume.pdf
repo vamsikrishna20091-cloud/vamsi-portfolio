@@ -1,812 +1,93 @@
-%PDF-1.3
-%âãÏÓ
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/PageMode /UseNone
-/Pages 2 0 R
-/Type /Catalog
+/F1 2 0 R /F2 3 0 R
 >>
 endobj
 2 0 obj
 <<
-/Count 2
-/Kids [ 3 0 R 11 0 R ]
-/Type /Pages
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
 >>
 endobj
 3 0 obj
 <<
-/Annots [ 14 0 R 15 0 R 16 0 R ]
-/Contents 6 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 2 0 R
-/Resources <<
-/Font 7 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
 >>
 endobj
 4 0 obj
 <<
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057linkedin\056com\057in\057vamsikrishna20091)
->>
-/Border [ 0 0 0 ]
-/Rect [ 158.123 737.6898 289.9155 747.8898 ]
-/Subtype /Link
-/Type /Annot
+/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 5 0 obj
 <<
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057github\056com\057vamsikrishna20091\055cloud)
->>
-/Border [ 0 0 0 ]
-/Rect [ 296.8515 737.6898 437.1525 747.8898 ]
-/Subtype /Link
-/Type /Annot
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 6 0 obj
 <<
-/Length 10513
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
 >>
-stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 62 771.8898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 4 Tm /F2 20 Tf 24 TL 166.1678 0 Td (Vamsi Krishna) Tj T* -166.1678 0 Td ET
-Q
-Q
-q
-1 0 0 1 62 758.8898 cm
-q
-.25 .25 .25 rg
-BT 1 0 0 1 0 2.5 Tm /F1 10.5 Tf 13 TL 193.9108 0 Td (Python Developer) Tj T* -193.9108 0 Td ET
-Q
-Q
-q
-1 0 0 1 62 747.8898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL 83.71305 0 Td (Bengaluru, Karnataka, India | +91 9963138413 | vamsikrishna20091@gmail.com) Tj T* -83.71305 0 Td ET
-Q
-Q
-q
-BT /F1 8.5 Tf 1 0 0 1 80.42830000000001 739.3898 Tm 0 0 0 rg (linkedin.com/in/vamsikrishna20091) Tj 0 0 0 rg ( | ) Tj 0 0 0 rg (github.com/vamsikrishna20091-cloud) Tj 0 0 0 rg ( | ) Tj ET
-BT /F1 8.5 Tf 1 0 0 1 377.3938 739.3898 Tm 0 0 0 rg (vamsikrishna-portfolio.onrender.com) Tj ET
-q 0 0 0 RG .55 w 374.1938 742.3898 m 374.1938 744.4885400000001 372.49254 746.1898 370.3938 746.1898 c 368.29506 746.1898 366.5938 744.4885400000001 366.5938 742.3898 c 366.5938 740.29106 368.29506 738.5898000000001 370.3938 738.5898000000001 c 372.49254 738.5898000000001 374.1938 740.29106 374.1938 742.3898 c S 372.1038 742.3898 m 372.1038 744.4885400000001 371.338233 746.1898 370.3938 746.1898 c 369.449367 746.1898 368.6838 744.4885400000001 368.6838 742.3898 c 368.6838 740.29106 369.449367 738.5898000000001 370.3938 738.5898000000001 c 371.338233 738.5898000000001 372.1038 740.29106 372.1038 742.3898 c S 366.5938 742.3898 m 374.1938 742.3898 l S Q
-Q
-q
-1 0 0 1 62 729.8898 cm
-Q
-q
-1 0 0 1 62 716.8898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (PROFESSIONAL SUMMARY) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 715.0898 cm
-q
-.8 w
-1 J
-0 0 0 RG
-n 0 0 m 471.2756 0 l S
-Q
-Q
-q
-1 0 0 1 62 643.0898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 60 Tm /F1 9 Tf 11.5 TL (Python Developer \(B.Tech ECE, 2025\) with Python Full Stack training and three internships in Python, data analytics) Tj T* (and web development. Skilled in Django and Flask, with hands-on Django ORM experience and secure REST API) Tj T* (development using JWT authentication and role-based authorization. Connects React.js, JavaScript and HTML5) Tj T* (front-ends with Python back-end logic. Built a video streaming platform supporting 1,000+ concurrent users and a) Tj T* (Flask chatbot API with under 200 ms average response time. Familiar with Python OOP, pytest, debugging and) Tj T* (Agile/Scrum. Seeking a Python Developer role to write scalable, well-tested back-end code.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 636.0898 cm
-Q
-q
-1 0 0 1 62 623.0898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (EDUCATION) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 621.2898 cm
-q
-.8 w
-1 J
-0 0 0 RG
-n 0 0 m 471.2756 0 l S
-Q
-Q
-q
-1 0 0 1 62 606.7898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9 Tf 11.5 TL (B.Tech in Electronics and Communication Engineering) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 595.2898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Sree Vidyanikethan Engineering College, Tirupati | 2022 \226 2025 | CGPA: 7.49) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 587.7898 cm
-Q
-q
-1 0 0 1 62 574.7898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (TECHNICAL SKILLS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 572.9898 cm
-q
-.8 w
-1 J
-0 0 0 RG
-n 0 0 m 471.2756 0 l S
-Q
-Q
-q
-1 0 0 1 62 558.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Languages:) Tj /F1 9 Tf ( Python \(OOP\), SQL, JavaScript, TypeScript, HTML5, CSS3) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 546.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Back-End:) Tj /F1 9 Tf ( Django, Flask, FastAPI, REST APIs) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 534.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Front-End:) Tj /F1 9 Tf ( React.js, Bootstrap) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 522.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Databases:) Tj /F1 9 Tf ( MySQL, PostgreSQL, Oracle SQL, Django ORM) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 510.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Security:) Tj /F1 9 Tf ( JWT Authentication, Role-Based Authorization) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 498.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Testing:) Tj /F1 9 Tf ( pytest, unittest, Postman) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 486.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Python Libraries:) Tj /F1 9 Tf ( Pandas, NumPy, Matplotlib, Scikit-learn, OpenCV, Hugging Face) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 474.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Methodologies:) Tj /F1 9 Tf ( Agile, Scrum) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 466.9898 cm
-Q
-q
-1 0 0 1 62 453.9898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (PROJECTS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 452.1898 cm
-q
-.8 w
-1 J
-0 0 0 RG
-n 0 0 m 471.2756 0 l S
-Q
-Q
-q
-1 0 0 1 62 437.6898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9 Tf 11.5 TL (Automated Helmet Detection and Fine Issuance System) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 426.6898 cm
-q
-.25 .25 .25 rg
-BT 1 0 0 1 0 2.5 Tm /F3 8.5 Tf 11 TL (Python, YOLOv8, OpenCV, Deep Learning, Computer Vision, Arduino, Bluetooth) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 403.6898 cm
-q
-BT 1 0 0 1 2 14 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 14 Tm /F1 9 Tf 11.5 TL (Built a real-time helmet detection system using YOLOv8 and OpenCV, achieving 94%+ accuracy at 30+ FPS on) Tj T* (live traffic video.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 391.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Added ML-based license plate recognition to log offenders automatically, cutting manual review time by 70%.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 379.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Integrated an Arduino and Bluetooth fine issuance system, cutting manual enforcement effort by 60%.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 365.1898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9 Tf 11.5 TL (Cloud-Based Video Streaming Platform) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 354.1898 cm
-q
-.25 .25 .25 rg
-BT 1 0 0 1 0 2.5 Tm /F3 8.5 Tf 11 TL (Python, Django, Flask, React.js, MySQL, REST API, JWT, AWS \(EC2, S3, CloudFront\), Git) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 331.1898 cm
-q
-BT 1 0 0 1 2 14 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 14 Tm /F1 9 Tf 11.5 TL (Built a scalable video streaming app with a React.js front-end and Python back-end, supporting 1,000+ concurrent) Tj T* (users.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 307.6898 cm
-q
-BT 1 0 0 1 2 14 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 14 Tm /F1 9 Tf 11.5 TL (Designed RESTful APIs in Python \(Django, Flask\) for user data, video content and streaming, handling 10,000+) Tj T* (daily requests.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 295.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Implemented JWT authentication and role-based authorization to restrict access by user role.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 283.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Stored 500+ videos in AWS S3 with 99.9% availability and automated lifecycle policies.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 271.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Reduced video buffering latency by 45% using AWS CloudFront CDN and adaptive streaming.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 259.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Deployed on AWS EC2 with auto-scaling, reaching 99.9% uptime and handling traffic spikes of up to 3x baseline.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 247.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Tested and debugged login, JWT and streaming API endpoints using Postman.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 233.1898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9 Tf 11.5 TL (ConvoMind \226 AI Dialogue Engine) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 222.1898 cm
-q
-.25 .25 .25 rg
-BT 1 0 0 1 0 2.5 Tm /F3 8.5 Tf 11 TL (Python, Flask, REST API, NLP, BERT, GPT-2, Hugging Face, HTML5, CSS3, JavaScript) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 210.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Built an end-to-end AI chatbot using BERT and GPT-2 \(Hugging Face\), supporting 500+ concurrent user sessions.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 187.1898 cm
-q
-BT 1 0 0 1 2 14 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 14 Tm /F1 9 Tf 11.5 TL (Developed a Flask REST API back-end to manage user queries and conversation context, with average latency) Tj T* (under 200 ms.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 163.6898 cm
-q
-BT 1 0 0 1 2 14 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 14 Tm /F1 9 Tf 11.5 TL (Added NLP preprocessing \(tokenization, intent classification, entity recognition\), improving accuracy by 35% over) Tj T* (baseline.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 140.1898 cm
-q
-BT 1 0 0 1 2 14 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 14 Tm /F1 9 Tf 11.5 TL (Built a responsive HTML5, CSS3 and JavaScript interface connected to the Flask API for real-time, multi-turn chat) Tj T* (with 95%+ uptime.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 128.1898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Tested and debugged the chatbot API endpoints using Postman.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 113.6898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9 Tf 11.5 TL (Automated Solar Charging System for Smartphones) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 102.6898 cm
-q
-.25 .25 .25 rg
-BT 1 0 0 1 0 2.5 Tm /F3 8.5 Tf 11 TL (Solar Panel, Automation, Smartphone Charging) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 91.18976 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Designed a solar-powered system that charges smartphones automatically.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 79.18976 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Automated the charging process so it runs without manual control.) Tj T* ET
-Q
-Q
- 
-
-endstream
 endobj
 7 0 obj
 <<
-/F1 8 0 R
-/F2 9 0 R
-/F3 10 0 R
+/Author (Vamsi Krishna) /CreationDate (D:20261229123926+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261229123926+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Vamsi Krishna - Resume) /Trapped /False
 >>
 endobj
 8 0 obj
 <<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
+/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
 >>
 endobj
 9 0 obj
 <<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3302
 >>
+stream
+Gau0E>BA7a(4PFJS/83B@OmTmfiF\&(C(?YnO+F#Wd&7$D7bY#ejuoR9_%0;SCTP6UPtOn.T"X[mdJrFF,:&IrjDC55m2/8JE'91//o@?YT1Q3`=+)O=+@n5=%9PNY2:0#caMU@(lmp,V@A:G\>D3>F@."KnoT(81^;5B/Cta!c3TH32mE&eMgs+lJ)KSAQd3Yh%:M)4l+\@X'uTZ;b8Z%A'djq&gN*q`_])8dd(.2`2HUllD%]1Yo*ieu?!La<i92tT1'&IqO_nT/+m;/g8-=/BP&3.>:enWeGG+su6":^E/F^"j/HTGB&^JHHZ-7E,.q?*IG<D)r:MVp#521k4*#idP`mcN"!Ed@GJhWq>20]Cr<&4"Qa)p\]`Yjgr/BlSU#9R(e1W=67&#Skh0_brm4d<`$%]mM!Ym-3-*h9J?j3S_aK**iSW,14f0MWf=_@sF(leN>rZVAoTrk5!/,EPdGQL17?OH%;8FWdu`Kap*kJ^$T1b?*0f"L^oKfu`dSrVaDAlF.ra@)jHTIY.I,J_NA++55,`n.)k6BilU\dc3E_hWN&dlpdpj^=4j/@-e,lbZ?BS[nk_5F?$:1j<*]1CtPL4:?OB4CDdK4?u6#4-e5dOj-7S7Sn]EPC2KNM(Mji5c`B.EJ':-CiDpBJd:3pa8+W59bDG[`Y<ST'_#O#klLa6)"87*0I`J[nqd$_PjU_,?2N_jm(_Z!UTFisJd"@g3Y@>1,!nS>/8@'Xri'2RmMk4kedR&t*Ga4+>9!fRM+ibhEJo=.l`e"G"R%-ru8@Z,*m1%jG:I4g@AKE$,`I_;j.2/tB2o+DfW,9[;Lfj1(cF+q=n@@?'K,%8qI`90p&jb*t)t*M7<lM`aO-NSAn&W6Y@E;NWs5H+u2c>-S)7&V;=$YHuMl\Stp$8(ti-uu!_;g(3cSHX'.>OCL^OXf/[!`VK)1heVAH=>`>C7XsV?@rq)f'XR%FZ5BP]uQS.$YtE03O%.BT#R'&&#l2EuE"\:`8&-(+A3)$MT,-0gA2tU'a3D0<Sn>XAasWUL.XEe@@t9p@0_fE[(Vfc>jLH?uRJo>XG;cc6>TEKFFV#NS54DNK"[QJRH[N;CX9#^*0Bk65-(,A\d_Yau15;Sg?/;3%,AY""s-9:pBQmVX*Pn&!ELC)+q-mbC$W^#_at1)\MXN'JGLUn2\86p9/?-`1KSATHr<j6?1'J(:%Mmd>g<tqfDq?[+7Mc=5<!F,BmCHd5,RU-5(btLjte^0DmFb_cBq3>Jo1"]83p+C\pt2TB8a8N-+rgLCmU$&;=FoqD_`;R):c(E^o$In'DCR('[dGI_D=Yhi2u%SacFPEt:5$"D/W($1.r[1.lQqF8.:A6/S<3X'ETK=*qbdQuaRMg32`+)ST=la37Ne$3gbs&iqgb$W1!5W*(9G&ak?L>5UuF(2O/hUIELSr>'lNb$`$qR"Bnb(,"c6i$kA0j$\%U[0VYo1uN+LYX'j\-j!.@7:AeS(<B3$1l*8U&@"3-+hkZ(r*Dl7/9b4b]f%@rBjA("?qgh<Q%<+/n/+_>i0q[\)P7b81rPTh<,F[eBmbstSQ!q_5L\un=jrO@e'bn'V8dih:@;,8h=0FScMqD*X!tSL%#iL'`Q)4n+8^\#IF0A2A.PoGl&a!&@/mW&p0QqPPtY$nf0hE1PNlsQ;#EUFL"JS6YE:]I(1g.78@:6MPZ8b9?fgT2jr+r+X<"(VTFDn8Fm3V"(^>^i'$;6_O`;\H5/27\9II,AZq*8UPNBc/U:irBf$a5s7,7>A=,9TVIfh\RmQqPY7S0Oa!q1CuX24c<[O=,&dSJXdYVqKdUU@(`TG*1X4Y+LAb=nU2Fuc/SG/j;`a-6%a]Fp$p&#W@9&.DFu*%(31ihLM(b117QqD?(uFuHls+l:H[ICfaQM^4#`0>QqL;_g+rmgn.J\k<al4P\ufKF6MWklM_Ifq_%oJlJ3/N4?6r%B<r5WP!8VFuDkE=KV'@-#\'6>-b&A00CmQARo7U>/.9cH%Xi$enspjDMsZWC)3lW&D_V^mOSr>bKUsFeKk@GU+Z2kW)E#o2&5j.b!RKO.SjP[Q]s5d,0Lan?2Ip.S2i&k%=D<D15EH2fu4@Q8=[C&Yq.rnZ;g]qR3Y?t5@UTad.&e.J!T!:=j05YZXUPtC\(\W8dFd8f9u1'\^q#2`$QgZ6:QL0S%@cNEFfVZA;#J@+R#mQ!%SX+",/gR-J;oKoMUCedA?<JGeCNO)N=%?f6'ge1S<Gr-_J[3?&5_krP.u."*`8BC[H8H$gN:<WuafejVM`a/m=7V<-M.%<+!tKE%*O&[4cY/Ms]=.0g07N0R>I#US$`[/I4A;)`mr[:1+MDQ4sEPK*5HbjSD_D#PU!eXVcX.]7c<A'iFjYD!C#8E'$5+p't)Hfnn3./KX&elUGsBFlP-T$7,6Qj^(o"Gs??8-=p%RBbc-;r[6u@P\SLgW7fFoH^=K)e_)FrBZTddjC9LAk.EQ3"ZZqu1SXdibZDAtaCANJAk`ceD-UpL9]UJLKZpbTV;'jbrTUT8>Jl#h"ftF;0(Td@*UC9Y4/tYBn-/cpW4(7[-.>[39cA=[^kkm'D5iG1.b/Y@8]kd*UCj@`r#X,PB4HLJrI*qb[#t8*1NKVsTU6/Or8,I6WNF+,2F3H9E<.k35JmQ0D#_+(j*!KH08k'79p2_1$QB3HKH#b>+9ib^`0-c-W=@TGgU*ON,q>!G6!a!H:3,-&3#]7cXtqWK/Hq27_h'82P/]7Gd=VHh)-[V1[8O7I_kil^G!8&Q^F0MDrF&#dVb;&<N@M6>3lh0s"0GLLrD(L0a<-FG$7/_9:T(V%:-[TJXXe-\Z#HY1mT'bd&.9keK]+_P*dN>:-[_)$A>2?p-Mk-kJ[o6eX#6p!qUi*8*D3q3"k\9+JOPUr:7fdR87@DNJQnU-S`hK^Wg\S!<t)5(.?EUQC_E.&o;GJ:$T%R/\.u#']1_,6pu(4<lds1UL_5rVg\D!\.5/.FI>riPU?sQaUP"d$s,]]`M'u,C[p!E,mGrV038-GkZWuhj:"9*%e(Lg<Sn9uWnbu`c2f!AOFZj7)-Dua`UpA$"b-'XY@$OM4NHRcnlk9:G4&BPQP.GuQ[W`9PZoEnD-]]W.QRl(H)m9%sX:'^7e_fcuTuS/WMItdf-DeSbK-_Q4NaFo;HIDL0Pu**jL+0#ne08d.Y+Mo&Gf'*HT:=^PFT%Zj`P(;q\><Om@%2S=LG5V:L+m9DR_TV)[+"^OVJC'nYgZL&NRVoF:\&Snpku&UO7"KO%sH&M87l>!Z;g%lg!B5+L2U\Lm<Qr$SFGgYTWm[q~>endstream
 endobj
 10 0 obj
 <<
-/BaseFont /Helvetica-Oblique
-/Encoding /WinAnsiEncoding
-/Name /F3
-/Subtype /Type1
-/Type /Font
->>
-endobj
-11 0 obj
-<<
-/Contents 12 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 2 0 R
-/Resources <<
-/Font 7 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
->>
-endobj
-12 0 obj
-<<
-/Length 4706
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 904
 >>
 stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 62 788.8898 cm
-Q
-q
-1 0 0 1 62 775.8898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (INTERNSHIP EXPERIENCE) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 774.0898 cm
-q
-.8 w
-1 J
-0 0 0 RG
-n 0 0 m 471.2756 0 l S
-Q
-Q
-q
-1 0 0 1 62 759.5898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9 Tf 11.5 TL (Data Analytics and Web Development Intern | YBI Foundation) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 748.0898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Performed data cleaning and data visualization tasks as part of data analytics work.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 736.0898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Built web pages using HTML5, CSS3 and JavaScript.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 721.5898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9 Tf 11.5 TL (Python Intern | InternPe) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 710.0898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Strengthened Python programming and problem-solving skills through hands-on tasks.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 698.0898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Practised Python fundamentals, including functions, OOP and data structures.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 683.5898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9 Tf 11.5 TL (Full Stack Developer Intern | Coursera) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 672.0898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Worked on full stack web development, building both front-end and back-end components.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 660.0898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Used Python, JavaScript, HTML5 and CSS3 to connect user-facing features with server-side logic.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 652.5898 cm
-Q
-q
-1 0 0 1 62 639.5898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (SOFT SKILLS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 637.7898 cm
-q
-.8 w
-1 J
-0 0 0 RG
-n 0 0 m 471.2756 0 l S
-Q
-Q
-q
-1 0 0 1 62 623.2898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Communication) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 611.2898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Teamwork) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 599.2898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Problem solving) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 587.2898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Time management) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 575.2898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Adaptability) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 563.2898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Quick learning) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 555.7898 cm
-Q
-q
-1 0 0 1 62 542.7898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (CERTIFICATIONS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 540.9898 cm
-q
-.8 w
-1 J
-0 0 0 RG
-n 0 0 m 471.2756 0 l S
-Q
-Q
-q
-1 0 0 1 62 526.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Python Full Stack Development) Tj /F1 9 Tf ( | PySpiders Training Institute \(Python, SQL, Django, Flask, REST API\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 514.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Data Analytics Virtual Experience Program) Tj /F1 9 Tf ( | Deloitte) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 502.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Data Analytics) Tj /F1 9 Tf ( | YBI Foundation \(Data Cleaning, Data Visualization\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 490.4898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-BT 1 0 0 1 14 2.5 Tm 11.5 TL /F2 9 Tf 0 0 0 rg (Data Analytics) Tj /F1 9 Tf ( | Coursera) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 482.9898 cm
-Q
-q
-1 0 0 1 62 469.9898 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2 Tm /F2 11 Tf 13 TL (ACHIEVEMENTS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 62 468.1898 cm
-q
-.8 w
-1 J
-0 0 0 RG
-n 0 0 m 471.2756 0 l S
-Q
-Q
-q
-1 0 0 1 62 453.6898 cm
-q
-BT 1 0 0 1 2 2.5 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
-0 0 0 rg
-BT 1 0 0 1 14 2.5 Tm /F1 9 Tf 11.5 TL (Member, IETE Student Forum \(ISF\), Institution of Electronics and Telecommunication Engineers, ECE branch.) Tj T* ET
-Q
-Q
- 
-
-endstream
-endobj
-13 0 obj
-<<
-/Author (Vamsi Krishna)
-/CreationDate (D\07220261216090151\05300\04700\047)
-/Creator (\050unspecified\051)
-/Keywords ()
-/ModDate (D\07220261216090151\05300\04700\047)
-/Producer (ReportLab PDF Library \055 \050opensource\051)
-/Subject (\050unspecified\051)
-/Title (Vamsi Krishna \055 Resume)
-/Trapped /False
->>
-endobj
-14 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 80.4283 736.8898 212.2208 747.8898 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057linkedin\056com\057in\057vamsikrishna20091)
->>
-/P 3 0 R
->>
-endobj
-15 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 219.1568 736.8898 359.4578 747.8898 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057github\056com\057vamsikrishna20091\055cloud)
->>
-/P 3 0 R
->>
-endobj
-16 0 obj
-<<
-/Type /Annot
-/Subtype /Link
-/Rect [ 366.3938 736.8898 514.8473 747.8898 ]
-/Border [ 0 0 0 ]
-/A <<
-/S /URI
-/Type /Action
-/URI (https\072\057\057vamsikrishna\055portfolio\056onrender\056com\057)
->>
-/P 3 0 R
->>
+GauI4hf$st&BE]*=55$n@M1WF&)OlSSI-;d9:/!(`D+"pb],Zkfr28BSkIXPN"ndGJuY\c0#%5<p[0"?/H"/V2(\fg&pQ4?_5<<!K'a*SOqWY7_=_2GnQLSFE1`'jC,6BV_jnN:5a]Hj^^$(4)siQ.k.5*apg>o;j3@^4d$KiAKB-%uj!/m-53[=1F2;p"qi_e/Yr^',J+t<Ul_c'"M;?!O/^fPU;(p+o<+R[NobPQX<+6,QC7=-RaB_+!:!an=q?TKj^p4%YLjbmF):?5c_4DmWHUJ3,]0o'!6]<@a_Jq=mqp5R97tbc41:TdE4'_OrC(A1!Pt)/lolgKt59B$+G6,p2$&WSNJp=b7bBn4+L[lLK7&8!L6qX8_.CDi"i&ZLp/;aZ3nQM4s,+V@YKTS<N4,Ak-E$;PFfCB9l_k0+(Q:cuRMj-c]XO$ucTbaK.n\T5c*m_mb&LZe)b73fdZ^St#.LZ4td^"K`/\4["-,.utQH/\n.oa0]i,cpg+^B%jF1p_GOt&7SJ#/B10MZm?MY.0l9,<Ud*uGCZ"e.qP"EE7.6J!nCEAlcT'FS>'qFjtuXIDuSo(#pP&qMub<i*\(Kb5jEfBKT-I4ORmgZUAq^Rk*P3_sA:g&8S(I8hHcnWZ&p^q8+MpH5"MnN>>UD%o%7H$TW-E?eGn.b`V4_0d9,A;9A:@^sp)kAMk!qU2dAIAnR+jtP@kXm<DM/u5HcXs!ST_Vl.h'ehRXDKp_c';Un90+IOO"4>o?Q_PG,Fec:G6i-q3oO*6fZ8%Uu]J$)Hs7TI5(d6ZT/j>aO&AOj.SFlJ<A(JD?fs-[Gp\FXV3AZ=lnD^l5=$p)XEhPl%<N0l?j3]+[!<q(;([YH9JS0@1o7^/L?4Z#+OZ5<mE75<<01s%<#IUg;.0~>endstream
 endobj
 xref
-0 17
+0 11
 0000000000 65535 f 
-0000000015 00000 n 
-0000000083 00000 n 
-0000000149 00000 n 
-0000000381 00000 n 
-0000000591 00000 n 
-0000000803 00000 n 
-0000011369 00000 n 
-0000011421 00000 n 
-0000011528 00000 n 
-0000011640 00000 n 
-0000011756 00000 n 
-0000011957 00000 n 
-0000016716 00000 n 
-0000017045 00000 n 
-0000017265 00000 n 
-0000017487 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000514 00000 n 
+0000000708 00000 n 
+0000000776 00000 n 
+0000001065 00000 n 
+0000001130 00000 n 
+0000004523 00000 n 
 trailer
 <<
-/Size 17
-/Root 1 0 R
-/Info 13 0 R
-/ID [ <9982b3c08e147e86f390143dfbb57dd8> <9982b3c08e147e86f390143dfbb57dd8> ]
+/ID 
+[<b733c7f152d8bdf97cf78495d4e4bbf2><b733c7f152d8bdf97cf78495d4e4bbf2>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 11
 >>
 startxref
-17714
+5518
 %%EOF
